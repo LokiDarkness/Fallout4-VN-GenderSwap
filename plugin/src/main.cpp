@@ -67,12 +67,12 @@ namespace {
             g_isFemalePlayer.store(false);
             return;
         }
-        auto* base = player->GetActorBase();
-        if (!base) {
+        auto* npc = player->GetNPC();
+        if (!npc) {
             g_isFemalePlayer.store(false);
             return;
         }
-        bool isFemale = (base->GetSex() == RE::SEX::kFemale);
+        bool isFemale = (npc->GetSex() == RE::SEXES::kFemale);
         g_isFemalePlayer.store(isFemale);
         logger::info("Gioi tinh nhan vat hien tai: {}", isFemale ? "NU (Nora)" : "NAM (Nate)");
     }
