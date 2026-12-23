@@ -4,6 +4,10 @@
   "version-semver": "1.0.0",
   "description": "Automatic Nam (Nate) / Nu (Nora) Vietnamese dialogue swapper for Fallout 4 1.11.240 (AE)",
   "dependencies": [
-    "spdlog"
+    "boost-stl-interfaces",
+    "fmt",
+    "rsm-mmio",
+    "spdlog",
+    "zydis"
   ]
 }

@@ -4,7 +4,7 @@ project(Fallout4_VN_GenderSwap VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../extern/CommonLibF4RD" "${CMAKE_CURRENT_BINARY_DIR}/CommonLibF4RD")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../extern/CommonLibF4RD/CommonLibF4" "${CMAKE_CURRENT_BINARY_DIR}/CommonLibF4")
 
 add_library(${PROJECT_NAME} SHARED
     src/main.cpp
