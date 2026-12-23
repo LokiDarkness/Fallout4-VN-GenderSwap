@@ -1,0 +1,23 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "build-release-ae",
+      "displayName": "Fallout 4 1.11.240 (AE) Release",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build-ae",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUILD_FALLOUT4_AE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-release-ae",
+      "configurePreset": "build-release-ae",
+      "configuration": "Release"
+    }
+  ]
+}

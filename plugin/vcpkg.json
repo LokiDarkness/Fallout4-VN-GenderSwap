@@ -1,0 +1,9 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "fallout4-vn-genderswap",
+  "version-semver": "1.0.0",
+  "description": "Automatic Nam (Nate) / Nu (Nora) Vietnamese dialogue swapper for Fallout 4 1.11.240 (AE)",
+  "dependencies": [
+    "spdlog"
+  ]
+}

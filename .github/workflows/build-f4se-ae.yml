@@ -1,0 +1,37 @@
+name: Build F4SE Plugin (FO4 1.11.240 AE)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'plugin/**'
+      - '.github/workflows/build-f4se-ae.yml'
+
+jobs:
+  build-ae:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: 'master'
+
+      - name: Configure CMake (AE / 1.11.240)
+        run: |
+          cmake -S plugin -B plugin/build-ae -G "Visual Studio 17 2022" -A x64 `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build DLL
+        run: cmake --build plugin/build-ae --config Release
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fallout4_VN_GenderSwap-1.11.240
+          path: plugin/build-ae/Release/Fallout4_VN_GenderSwap.dll
