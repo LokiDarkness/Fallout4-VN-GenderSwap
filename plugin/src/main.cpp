@@ -72,7 +72,7 @@ namespace {
             g_isFemalePlayer.store(false);
             return;
         }
-        bool isFemale = (npc->GetSex() == RE::SEXES::kFemale);
+        bool isFemale = (static_cast<int>(npc->GetSex()) == 1);
         g_isFemalePlayer.store(isFemale);
         logger::info("Gioi tinh nhan vat hien tai: {}", isFemale ? "NU (Nora)" : "NAM (Nate)");
     }
