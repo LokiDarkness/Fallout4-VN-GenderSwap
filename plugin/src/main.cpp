@@ -104,25 +104,24 @@ namespace {
     }
 }
 
-extern "C" __declspec(dllexport) constinit F4SE::PluginVersionData F4SEPlugin_Version = []() noexcept {
-    F4SE::PluginVersionData v{};
-    v.PluginVersion({ 1, 0, 0, 0 });
-    v.PluginName("Fallout4_VN_GenderSwap");
-    v.AuthorName("LokiDarkness");
-    v.UsesAddressLibrary(true);
-    v.IsLayoutDependent(false);
-    v.compatibleVersions = { F4SE::RUNTIME_LATEST };
-    return v;
-}();
-
-extern "C" __declspec(dllexport) constinit F4SE::PluginVersionData F4SEPlugin_Version = []() noexcept {
-    F4SE::PluginVersionData v{};
-    v.PluginVersion({ 1, 0, 0, 0 });
-    v.Name("Fallout4_VN_GenderSwap");
-    v.Author("LokiDarkness");
-    v.addressIndependence = F4SE::PluginVersionData::kAddressIndependence_Signatures;
-    v.structureIndependence =
+extern "C" __declspec(dllexport) constinit F4SE::PluginVersionData F4SEPlugin_Version{
+    .dataVersion = F4SE::PluginVersionData::kVersion,
+    .pluginVersion = 1,
+    .name = "Fallout4_VN_GenderSwap",
+    .author = "LokiDarkness",
+    .addressIndependence =
+        F4SE::PluginVersionData::kAddressIndependence_Signatures |
+        F4SE::PluginVersionData::kAddressIndependence_AddressLibrary_1_11_137,
+    .structureIndependence =
         F4SE::PluginVersionData::kStructureIndependence_1_10_980Layout |
-        F4SE::PluginVersionData::kStructureIndependence_1_11_137Layout;
-    return v;
-}();
+        F4SE::PluginVersionData::kStructureIndependence_1_11_137Layout,
+};
+
+extern "C" __declspec(dllexport) bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface* f4se) {
+    F4SE::Init(f4se);
+    if (auto* messaging = F4SE::GetMessagingInterface()) {
+        messaging->RegisterListener(OnF4SEMessage);
+    }
+    logger::info("Fallout4_VN_GenderSwap v1.0.0 da nap.");
+    return true;
+}
