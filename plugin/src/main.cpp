@@ -115,11 +115,14 @@ extern "C" __declspec(dllexport) constinit F4SE::PluginVersionData F4SEPlugin_Ve
     return v;
 }();
 
-extern "C" __declspec(dllexport) bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface* f4se) {
-    F4SE::Init(f4se);
-    if (auto* messaging = F4SE::GetMessagingInterface()) {
-        messaging->RegisterListener(OnF4SEMessage);
-    }
-    logger::info("Fallout4_VN_GenderSwap v1.0.0 da nap.");
-    return true;
-}
+extern "C" __declspec(dllexport) constinit F4SE::PluginVersionData F4SEPlugin_Version = []() noexcept {
+    F4SE::PluginVersionData v{};
+    v.PluginVersion({ 1, 0, 0, 0 });
+    v.Name("Fallout4_VN_GenderSwap");
+    v.Author("LokiDarkness");
+    v.addressIndependence = F4SE::PluginVersionData::kAddressIndependence_Signatures;
+    v.structureIndependence =
+        F4SE::PluginVersionData::kStructureIndependence_1_10_980Layout |
+        F4SE::PluginVersionData::kStructureIndependence_1_11_137Layout;
+    return v;
+}();
