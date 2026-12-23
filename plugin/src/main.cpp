@@ -1,22 +1,15 @@
-// Fallout4_VN_GenderSwap - F4SE Plugin (CommonLibF4)
-// Tu dong nhan dien gioi tinh PlayerCharacter (Nam = Nate / Nu = Nora)
-// va doi xưng hô cho 7.309 dong thoai tu bang Fallout4_VN_GenderSwap.tsv.
-//
-// Lưu ý:
-// - File .STRINGS/.ILSTRINGS mac dinh trong Data/Strings/ la ban NAM (Nate).
-// - Khi load save nhan vat NU (Nora), plugin tra bang map va doi chuoi hien thi
-//   (Nam -> Nu) truoc khi xuat ra Subtitle / Menu.
-// - Khi load lai save NAM (Nate), plugin tat che do swap -> hien thi ban NAM goc.
-
+// Fallout4_VN_GenderSwap - F4SE Plugin (CommonLibF4RD, FO4 1.11.240 AE)
 #include "F4SE/F4SE.h"
 #include "RE/Fallout.h"
-#include "REX/W32.h"
 
 #include <atomic>
 #include <fstream>
 #include <sstream>
 #include <string>
 #include <unordered_map>
+#include <vector>
+
+namespace logger = F4SE::log;
 
 namespace {
     std::unordered_map<std::string, std::string> g_namToNu;
@@ -41,7 +34,7 @@ namespace {
     bool LoadGenderTable(const char* path) {
         std::ifstream f(path);
         if (!f.is_open()) {
-            logger::error("Khong mo duoc file bang xưng hô: {}", path);
+            logger::error("Khong mo duoc file bang xung ho: {}", path);
             return false;
         }
         std::string line;
@@ -64,7 +57,7 @@ namespace {
                 }
             }
         }
-        logger::info("Da nap {} cap xưng hô Nam -> Nu.", loaded);
+        logger::info("Da nap {} cap xung ho Nam -> Nu.", loaded);
         return loaded > 0;
     }
 
@@ -84,8 +77,7 @@ namespace {
         logger::info("Gioi tinh nhan vat hien tai: {}", isFemale ? "NU (Nora)" : "NAM (Nate)");
     }
 
-    // Goi ham nay ben trong hook hien thi Subtitle / DialogueMenu (Scaleform / BSText)
-    const char* SwapIfNeeded(const char* utf8Text) {
+    [[maybe_unused]] const char* SwapIfNeeded(const char* utf8Text) {
         if (!utf8Text || !g_isFemalePlayer.load()) {
             return utf8Text;
         }
@@ -112,21 +104,22 @@ namespace {
     }
 }
 
-extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Query(const F4SE::QueryInterface*, F4SE::PluginInfo* info) {
-    info->infoVersion = F4SE::PluginInfo::kVersion;
-    info->name = "Fallout4_VN_GenderSwap";
-    info->version = 100;
-    return true;
-}
+extern "C" __declspec(dllexport) constinit F4SE::PluginVersionData F4SEPlugin_Version = []() noexcept {
+    F4SE::PluginVersionData v{};
+    v.PluginVersion({ 1, 0, 0, 0 });
+    v.PluginName("Fallout4_VN_GenderSwap");
+    v.AuthorName("LokiDarkness");
+    v.UsesAddressLibrary(true);
+    v.IsLayoutDependent(false);
+    v.compatibleVersions = { F4SE::RUNTIME_LATEST };
+    return v;
+}();
 
-extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface* f4se) {
+extern "C" __declspec(dllexport) bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface* f4se) {
     F4SE::Init(f4se);
     if (auto* messaging = F4SE::GetMessagingInterface()) {
         messaging->RegisterListener(OnF4SEMessage);
     }
     logger::info("Fallout4_VN_GenderSwap v1.0.0 da nap.");
-    // TODO (khi compile tren Windows voi CommonLibF4 dung phien ban game):
-    //   1. Hook REL::ID cua SubtitleManager::QueueSubtitle / DialogueMenu::SetText
-    //   2. Truyen chuoi text qua SwapIfNeeded(text) truoc khi day vao Scaleform.
     return true;
 }
